@@ -13,9 +13,12 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path third_party | Out-Null
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz.h" -OutFile "third_party/miniz.h"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz.c" -OutFile "third_party/miniz.c"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz_export.h" -OutFile "third_party/miniz_export.h"
+          Invoke-WebRequest -Uri "https://github.com/richgel999/miniz/archive/refs/tags/3.1.2.zip" -OutFile "miniz.zip"
+          Expand-Archive -Path "miniz.zip" -DestinationPath "miniz_temp" -Force
+          Copy-Item "miniz_temp/miniz-3.1.2/miniz.h" "third_party/miniz.h"
+          Copy-Item "miniz_temp/miniz-3.1.2/miniz.c" "third_party/miniz.c"
+          Set-Content -Path "third_party/miniz_export.h" -Value "#define MINIZ_EXPORT"
+          Remove-Item -Recurse -Force "miniz_temp", "miniz.zip"
 
       - name: Configure
         run: cmake -B build -A ${{ matrix.arch }}
