@@ -9,8 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download miniz
-        run: |
+            - name: Download miniz
+          run: |
+          New-Item -ItemType Directory -Force -Path third_party | Out-Null
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.h" -OutFile "third_party/miniz.h"
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.c" -OutFile "third_party/miniz.c"
 
