@@ -9,14 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download miniz
+            - name: Download miniz
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path third_party | Out-Null
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.h" -OutFile "third_party/miniz.h"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.c" -OutFile "third_party/miniz.c"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz_export.h" -OutFile "third_party/miniz_export.h"
-
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz.h" -OutFile "third_party/miniz.h"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz.c" -OutFile "third_party/miniz.c"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/3.0.2/miniz_export.h" -OutFile "third_party/miniz_export.h"
       - name: Configure
         run: cmake -B build -A ${{ matrix.arch }}
 
