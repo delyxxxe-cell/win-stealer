@@ -11,6 +11,7 @@ add_executable(stealer
     src/collectors.cpp
     src/zip.cpp
     src/exfil.cpp
+    third_party/miniz.c
 )
 
 target_link_libraries(stealer PRIVATE winhttp shlwapi shell32)
