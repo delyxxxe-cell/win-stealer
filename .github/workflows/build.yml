@@ -8,18 +8,15 @@ jobs:
         arch: [x64, Win32]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Download miniz
+       - name: Download miniz
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path third_party | Out-Null
-          Invoke-WebRequest -Uri "https://github.com/richgel999/miniz/archive/refs/tags/3.1.2.zip" -OutFile "miniz.zip"
-          Expand-Archive -Path "miniz.zip" -DestinationPath "miniz_temp" -Force
-          Copy-Item "miniz_temp/miniz-3.1.2/miniz.h" "third_party/miniz.h"
-          Copy-Item "miniz_temp/miniz-3.1.2/miniz.c" "third_party/miniz.c"
-          Set-Content -Path "third_party/miniz_export.h" -Value "#define MINIZ_EXPORT"
-          Remove-Item -Recurse -Force "miniz_temp", "miniz.zip"
-
+          $base = "https://raw.githubusercontent.com/richgel999/miniz/3.1.2"
+          $files = @("miniz.h","miniz.c","miniz_common.h","miniz_export.h","miniz_tdef.h","miniz_tinfl.h","miniz_zip.h")
+          foreach ($f in $files) {
+            Invoke-WebRequest -Uri "$base/$f" -OutFile "third_party/$f"
+          }
       - name: Configure
         run: cmake -B build -A ${{ matrix.arch }}
 
