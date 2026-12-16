@@ -1,0 +1,27 @@
+name: Build Stealer
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x64, Win32]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download miniz
+        run: |
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.h" -OutFile "third_party/miniz.h"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/richgel999/miniz/master/miniz.c" -OutFile "third_party/miniz.c"
+
+      - name: Configure
+        run: cmake -B build -A ${{ matrix.arch }}
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stealer-${{ matrix.arch }}
+          path: build/Release/stealer.exe
