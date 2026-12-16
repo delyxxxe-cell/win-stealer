@@ -1,4 +1,5 @@
 #include "exfil.h"
+#include <fstream>
 #include "utils.h"
 #include <windows.h>
 #include <winhttp.h>
