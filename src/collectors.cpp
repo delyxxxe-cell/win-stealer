@@ -159,7 +159,7 @@ static void CollectMessengers(const fs::path& out) {
 // --- Система ---
 static void CollectSystem(const fs::path& out) {
     std::ostringstream ss;
-    ss << "OS: " << (IsWindows10OrGreater() ? "10+" : "older") << "\n";
+    ss << "OS: Windows\n";
     ss << "User: " << WideToUtf8(GetUserProfile()) << "\n";
     ss << "Temp: " << WideToUtf8(GetTempPathW_()) << "\n";
     WriteText(out / L"system.txt", ss.str());
