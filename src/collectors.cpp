@@ -1,4 +1,3 @@
-#include <versionhelpers.h>
 #include "collectors.h"
 #include "utils.h"
 #include <windows.h>
