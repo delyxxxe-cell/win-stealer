@@ -1,4 +1,5 @@
 #include "stealth.h"
+#include <tlhelp32.h>
 #include <string>
 #include <vector>
 #include <winternl.h>
